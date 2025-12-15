@@ -4,6 +4,7 @@ LangGraph Node Functions
 노드는 그래프에서 실제 작업을 수행하는 함수입니다.
 각 노드는 State를 받아서 State 업데이트를 반환합니다.
 """
+
 import os
 from dotenv import load_dotenv
 from langchain_openai import AzureChatOpenAI

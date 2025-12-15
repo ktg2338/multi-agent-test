@@ -3,6 +3,7 @@ LangGraph Main Entry Point
 
 그래프를 실행하고 대화를 처리하는 메인 모듈입니다.
 """
+
 import os
 from dotenv import load_dotenv
 from langchain_core.messages import HumanMessage
@@ -43,9 +44,7 @@ def main():
             continue
 
         # 그래프 실행
-        result = graph.invoke({
-            "messages": [HumanMessage(content=user_input)]
-        })
+        result = graph.invoke({"messages": [HumanMessage(content=user_input)]})
 
         # 응답 출력
         ai_message = result["messages"][-1]
@@ -65,9 +64,7 @@ def run_single_query(query: str) -> str:
     load_dotenv()
     graph = get_graph()
 
-    result = graph.invoke({
-        "messages": [HumanMessage(content=query)]
-    })
+    result = graph.invoke({"messages": [HumanMessage(content=query)]})
 
     return result["messages"][-1].content
 

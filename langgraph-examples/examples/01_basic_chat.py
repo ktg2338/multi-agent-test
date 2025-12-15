@@ -4,6 +4,7 @@
 가장 간단한 LangGraph 사용 예제입니다.
 단일 질문을 보내고 응답을 받습니다.
 """
+
 import sys
 from pathlib import Path
 
@@ -20,9 +21,9 @@ def main():
     graph = get_graph()
 
     # 단일 질문 실행
-    result = graph.invoke({
-        "messages": [HumanMessage(content="Python의 장점을 3가지만 알려주세요.")]
-    })
+    result = graph.invoke(
+        {"messages": [HumanMessage(content="Python의 장점을 3가지만 알려주세요.")]}
+    )
 
     # 결과 출력
     print("=" * 50)

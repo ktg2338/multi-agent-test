@@ -4,6 +4,7 @@
 사용자 입력에 따라 다른 노드로 라우팅하는 예제입니다.
 조건부 엣지를 사용하여 그래프 흐름을 동적으로 제어합니다.
 """
+
 import sys
 from pathlib import Path
 
@@ -35,12 +36,14 @@ def classifier_node(state: AgentState) -> dict:
 
     # 분류를 위한 시스템 메시지
     classification_prompt = [
-        SystemMessage(content="""사용자 메시지를 분류하세요.
+        SystemMessage(
+            content="""사용자 메시지를 분류하세요.
 - 질문이면 'question'
 - 인사면 'greeting'
 - 그 외는 'other'
-한 단어로만 응답하세요."""),
-        HumanMessage(content=last_message)
+한 단어로만 응답하세요."""
+        ),
+        HumanMessage(content=last_message),
     ]
 
     response = llm.invoke(classification_prompt)
@@ -52,32 +55,41 @@ def classifier_node(state: AgentState) -> dict:
 
 def greeting_node(state: AgentState) -> dict:
     """인사 처리 노드"""
-    return {"messages": [
-        llm.invoke([
-            SystemMessage(content="친근하게 인사해주세요."),
-            state["messages"][-1]
-        ])
-    ]}
+    return {
+        "messages": [
+            llm.invoke(
+                [SystemMessage(content="친근하게 인사해주세요."), state["messages"][-1]]
+            )
+        ]
+    }
 
 
 def question_node(state: AgentState) -> dict:
     """질문 처리 노드"""
-    return {"messages": [
-        llm.invoke([
-            SystemMessage(content="질문에 상세하고 도움이 되게 답변해주세요."),
-            state["messages"][-1]
-        ])
-    ]}
+    return {
+        "messages": [
+            llm.invoke(
+                [
+                    SystemMessage(content="질문에 상세하고 도움이 되게 답변해주세요."),
+                    state["messages"][-1],
+                ]
+            )
+        ]
+    }
 
 
 def other_node(state: AgentState) -> dict:
     """기타 처리 노드"""
-    return {"messages": [
-        llm.invoke([
-            SystemMessage(content="일반적인 대화에 자연스럽게 응답해주세요."),
-            state["messages"][-1]
-        ])
-    ]}
+    return {
+        "messages": [
+            llm.invoke(
+                [
+                    SystemMessage(content="일반적인 대화에 자연스럽게 응답해주세요."),
+                    state["messages"][-1],
+                ]
+            )
+        ]
+    }
 
 
 def route_by_intent(state: AgentState) -> Literal["greeting", "question", "other"]:
@@ -87,7 +99,9 @@ def route_by_intent(state: AgentState) -> Literal["greeting", "question", "other
 
     if any(word in last_message for word in ["안녕", "hello", "hi", "반가"]):
         return "greeting"
-    elif "?" in last_message or any(word in last_message for word in ["뭐", "어떻게", "왜", "언제", "누구"]):
+    elif "?" in last_message or any(
+        word in last_message for word in ["뭐", "어떻게", "왜", "언제", "누구"]
+    ):
         return "question"
     else:
         return "other"
@@ -110,7 +124,7 @@ def create_conditional_graph():
             "greeting": "greeting",
             "question": "question",
             "other": "other",
-        }
+        },
     )
 
     # 모든 노드에서 END로

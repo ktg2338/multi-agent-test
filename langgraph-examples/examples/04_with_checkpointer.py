@@ -4,6 +4,7 @@
 MemorySaver를 사용하여 대화 상태를 저장하고
 thread_id로 대화를 구분하여 관리합니다.
 """
+
 import sys
 from pathlib import Path
 
@@ -51,16 +52,14 @@ def main():
     # 첫 번째 대화
     print("\n--- 첫 번째 대화 ---")
     result1 = graph.invoke(
-        {"messages": [HumanMessage(content="내 이름은 홍길동이야.")]},
-        config=config
+        {"messages": [HumanMessage(content="내 이름은 홍길동이야.")]}, config=config
     )
     print(f"AI: {result1['messages'][-1].content}")
 
     # 두 번째 대화 (같은 thread_id - 이전 대화 기억)
     print("\n--- 두 번째 대화 (같은 세션) ---")
     result2 = graph.invoke(
-        {"messages": [HumanMessage(content="내 이름이 뭐라고 했지?")]},
-        config=config
+        {"messages": [HumanMessage(content="내 이름이 뭐라고 했지?")]}, config=config
     )
     print(f"AI: {result2['messages'][-1].content}")
 
@@ -68,8 +67,7 @@ def main():
     print("\n--- 새로운 세션 (다른 thread_id) ---")
     new_config = {"configurable": {"thread_id": "user-456"}}
     result3 = graph.invoke(
-        {"messages": [HumanMessage(content="내 이름이 뭐야?")]},
-        config=new_config
+        {"messages": [HumanMessage(content="내 이름이 뭐야?")]}, config=new_config
     )
     print(f"AI: {result3['messages'][-1].content}")
 

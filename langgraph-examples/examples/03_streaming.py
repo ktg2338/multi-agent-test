@@ -4,6 +4,7 @@
 LangGraph의 stream() 메서드를 사용하여
 실시간으로 응답을 받아 출력합니다.
 """
+
 import sys
 from pathlib import Path
 
@@ -27,8 +28,7 @@ def main():
 
     # 스트리밍 실행
     for event in graph.stream(
-        {"messages": [HumanMessage(content=question)]},
-        stream_mode="values"
+        {"messages": [HumanMessage(content=question)]}, stream_mode="values"
     ):
         # 마지막 메시지가 AI 메시지인 경우 출력
         if event["messages"]:
